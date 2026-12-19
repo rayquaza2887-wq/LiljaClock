@@ -1,0 +1,58 @@
+// Gradle 8.7 includes the Kotlin compiler. No Gradle plugins or Maven downloads.
+def windows = System.getProperty('os.name').startsWith('Windows')
+def exe = windows ? '.exe' : ''
+def sdk = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+def platform = findProperty('androidJar') ?: (sdk ? "${sdk}/platforms/android-35/android.jar" : null)
+def buildTools = findProperty('buildToolsDir') ?: (sdk ? "${sdk}/build-tools/35.0.0" : null)
+def apk = file('build/outputs/apk/debug/LiljaClock-debug.apk')
+
+tasks.register('assembleDebug') {
+    doLast {
+        if (gradle.gradleVersion != '8.7') throw new GradleException('Use Gradle 8.7 with the bundled Kotlin 1.9.22 compiler.')
+        if (!platform || !buildTools) throw new GradleException('Set ANDROID_HOME to an Android SDK with platform 35 and Build Tools 35.0.0.')
+        def androidJar = file(platform)
+        def tools = file(buildTools)
+        def libs = new File(gradle.gradleHomeDir, 'lib')
+        def std = new File(libs, 'kotlin-stdlib-1.9.22.jar')
+        def jdk = System.getProperty('java.home')
+        def javaBin = "${jdk}/bin/java${exe}"
+        def src = file('app/src/main')
+        def runTool = { Object... argv -> project.exec { commandLine argv.toList() } }
+        def out = file('build')
+        out.mkdirs()
+        // Only package files generated for this invocation.
+        def temp = java.nio.file.Files.createTempDirectory(out.toPath(), 'package-').toFile()
+        def classes = new File(temp,'code.jar')
+        def dex = new File(temp,'dex')
+        dex.mkdirs()
+        runTool('node','scripts/assets.mjs',temp.name)
+        // AAPT treats repeated -S paths as overlays. Stage the XML and generated tones together.
+        project.copy {
+            from new File(src, 'res')
+            into new File(temp, 'res')
+        }
+        def sources = fileTree("${src}/kotlin") { include '**/*.kt' }.files.toList().sort()
+        def cp = [androidJar, std].join(File.pathSeparator)
+        runTool(javaBin,'-Dfile.encoding=UTF-8','-cp',"${libs}/*",'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler',
+                '-no-reflect','-no-stdlib','-jvm-target','1.8','-classpath',cp,'-d',classes,*sources)
+        runTool(javaBin,'-cp',"${tools}/lib/d8.jar",'com.android.tools.r8.D8','--min-api','26',
+                '--lib',androidJar,'--output',dex,classes,std)
+        def base = new File(temp,'base.apk')
+        runTool("${tools}/aapt${exe}",'package','-f','-M',"${src}/AndroidManifest.xml",
+                '-S',"${temp}/res",'-A',"${temp}/assets",'-I',androidJar,'-F',base,dex)
+        def aligned = new File(temp,'aligned.apk')
+        runTool("${tools}/zipalign${exe}",'-f','4',base,aligned)
+        def key = file('.local/debug.keystore')
+        def pw = file('.local/debug.pass')
+        key.parentFile.mkdirs()
+        if (!key.exists()) {
+            if (!pw.exists()) pw.text = UUID.randomUUID().toString()
+            runTool("${jdk}/bin/keytool${exe}",'-genkeypair','-alias','lilja','-keyalg','RSA',
+                '-validity','3650','-keystore',key,'-storepass:file',pw,'-keypass:file',pw,'-dname','CN=Lilja Local Debug')
+        }
+        apk.parentFile.mkdirs()
+        runTool(javaBin,'-jar',"${tools}/lib/apksigner.jar",'sign','--ks',key,'--ks-pass',"file:${pw}",'--out',apk,aligned)
+        runTool(javaBin,'-jar',"${tools}/lib/apksigner.jar",'verify','--verbose',apk)
+        println apk
+    }
+}

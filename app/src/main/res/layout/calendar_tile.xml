@@ -1,0 +1,98 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/tile_bg"
+    android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingVertical="5dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="34dp"
+        android:orientation="horizontal" android:baselineAligned="false">
+        <TextView style="@style/TileControl" android:id="@+id/prev_month" android:text="‹" android:contentDescription="上个月"/>
+        <TextView style="@style/TileLabel" android:id="@+id/month_title" android:textSize="16sp" android:textStyle="bold"/>
+        <TextView style="@style/TileControl" android:id="@+id/next_month" android:text="›" android:contentDescription="下个月"/>
+        <TextView style="@style/TileControl" android:id="@+id/go_today" android:text="今天"
+            android:textStyle="bold" android:textSize="13sp" android:layout_width="47dp"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/month_grid" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="19dp"
+            android:orientation="horizontal" android:baselineAligned="false">
+            <TextView style="@style/TileWeekday" android:text="一"/>
+            <TextView style="@style/TileWeekday" android:text="二"/>
+            <TextView style="@style/TileWeekday" android:text="三"/>
+            <TextView style="@style/TileWeekday" android:text="四"/>
+            <TextView style="@style/TileWeekday" android:text="五"/>
+            <TextView style="@style/TileWeekday" android:text="六" android:textColor="#BA4574"/>
+            <TextView style="@style/TileWeekday" android:text="日" android:textColor="#BA4574"/>
+        </LinearLayout>
+        <LinearLayout style="@style/TileWeek" android:id="@+id/week_0">
+            <TextView style="@style/TileDay" android:id="@+id/day_0"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_1"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_2"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_3"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_4"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_5"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_6"/>
+        </LinearLayout>
+        <LinearLayout style="@style/TileWeek" android:id="@+id/week_1">
+            <TextView style="@style/TileDay" android:id="@+id/day_7"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_8"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_9"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_10"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_11"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_12"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_13"/>
+        </LinearLayout>
+        <LinearLayout style="@style/TileWeek" android:id="@+id/week_2">
+            <TextView style="@style/TileDay" android:id="@+id/day_14"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_15"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_16"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_17"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_18"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_19"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_20"/>
+        </LinearLayout>
+        <LinearLayout style="@style/TileWeek" android:id="@+id/week_3">
+            <TextView style="@style/TileDay" android:id="@+id/day_21"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_22"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_23"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_24"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_25"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_26"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_27"/>
+        </LinearLayout>
+        <LinearLayout style="@style/TileWeek" android:id="@+id/week_4">
+            <TextView style="@style/TileDay" android:id="@+id/day_28"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_29"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_30"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_31"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_32"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_33"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_34"/>
+        </LinearLayout>
+        <LinearLayout style="@style/TileWeek" android:id="@+id/week_5">
+            <TextView style="@style/TileDay" android:id="@+id/day_35"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_36"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_37"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_38"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_39"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_40"/>
+            <TextView style="@style/TileDay" android:id="@+id/day_41"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="22dp"
+        android:orientation="horizontal" android:baselineAligned="false" android:background="#105575AB">
+        <TextView style="@style/TileLabel" android:id="@+id/day_caption" android:textSize="11sp"
+            android:textStyle="bold" android:gravity="start|center_vertical" android:paddingStart="6dp"/>
+        <TextView style="@style/TileWeekday" android:id="@+id/page_number" android:paddingEnd="6dp"
+            android:layout_weight="0" android:layout_width="wrap_content"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/event_row" android:layout_width="match_parent" android:layout_height="40dp"
+        android:orientation="horizontal" android:baselineAligned="false">
+        <TextView style="@style/TileControl" android:id="@+id/prev_event" android:text="‹" android:contentDescription="上一条日程"/>
+        <TextView style="@style/TileLabel" android:id="@+id/event_summary" android:maxLines="2" android:paddingHorizontal="4dp"/>
+        <TextView style="@style/TileControl" android:id="@+id/next_event" android:text="›" android:contentDescription="下一条日程"/>
+    </LinearLayout>
+    <TextView style="@style/TileLabel" android:id="@+id/event_full" android:visibility="gone"
+        android:layout_width="match_parent" android:layout_height="0dp" android:maxLines="10"
+        android:paddingHorizontal="8dp" android:textSize="16sp" android:textStyle="bold"/>
+    <TextView style="@style/TileControl" android:id="@+id/back_month" android:visibility="gone"
+        android:layout_width="match_parent" android:layout_height="36dp" android:textSize="13sp" android:text="返回月历"/>
+</LinearLayout>
